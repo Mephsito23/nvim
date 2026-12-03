@@ -2,6 +2,9 @@ local M = {}
 
 --设置LSP 服务器
 function M.setupLspConfig()
+	-- nvim-lspconfig detects a workspace TypeScript 7+ binary and starts its built-in server.
+	vim.lsp.enable("tsc")
+
 	local server_map = {
 		-- Rust is owned by rustaceanvim to avoid starting two rust-analyzer clients.
 		lua = "lua_ls",
